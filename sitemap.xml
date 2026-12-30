@@ -13,6 +13,14 @@
   <!-- Quizzes & games -->
   <url><loc>https://songscout.uk/rock-song-title-quiz/</loc><lastmod>2026-08-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
+  <!-- Decade music quizzes -->
+  <url><loc>https://songscout.uk/60s-music-quiz/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://songscout.uk/70s-music-quiz/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://songscout.uk/80s-music-quiz/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://songscout.uk/90s-music-quiz/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://songscout.uk/2000s-music-quiz/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://songscout.uk/2010s-music-quiz/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
   <!-- Blog -->
   <url><loc>https://songscout.uk/blog/</loc><lastmod>2026-06-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://songscout.uk/blog/classic-rock-for-beginners/</loc><lastmod>2026-05-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
