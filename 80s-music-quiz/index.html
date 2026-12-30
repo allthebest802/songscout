@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>80s Music Quiz — Guess the 80s Songs &amp; Artists | SongScout</title>
+<meta name="description" content="A free 80s music quiz — ten questions on the biggest songs, albums and artists of the 80s. Multiple choice, instant score, no sign-up.">
+<link rel="canonical" href="https://songscout.uk/80s-music-quiz/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="80s Music Quiz">
+<meta property="og:description" content="A free 80s music quiz — ten questions on the biggest songs, albums and artists of the 80s. Multiple choice, instant score, no sign-up.">
+<meta property="og:url" content="https://songscout.uk/80s-music-quiz/">
+<meta property="og:site_name" content="SongScout">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you play the 80s Music Quiz?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick the right answer to each of the ten multiple-choice questions about 80s music. You get your score at the end, and a short fact after every answer. No sign-up and nothing to install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the 80s Music Quiz free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — it’s completely free, with no account, no login and no ads. Just open the page and play."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I share my score or play again?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. After each round you can replay instantly, or share your score to X, WhatsApp, Facebook, Reddit or copy it to challenge a friend."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#0A0A0A;--dark:#111318;--dark2:#1A1D24;--dark3:#242830;--panel:#1E2128;--panel2:#252930;
+--gold:#F0A830;--gold-d:#C88020;--gold-l:#F8D080;--white:#F8F6F0;--off:#C8C0B0;--muted:#787060;
+--border:#2E3240;--border2:#3A3E50;--radius:10px;--radius-lg:16px}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--black);color:var(--white);min-height:100vh}
+a{text-decoration:none;color:inherit}
+.site-header{padding:0 24px;border-bottom:1px solid var(--border);background:rgba(10,10,10,0.95);position:sticky;top:0;z-index:50;backdrop-filter:blur(8px)}
+.header-inner{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:42px;height:42px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue','Arial Narrow',Arial,sans-serif;font-size:1.8rem;color:var(--black)}
+.logo-text{font-family:'Bebas Neue','Arial Narrow',Arial,sans-serif;font-size:1.8rem;color:var(--white);letter-spacing:2px;line-height:1}
+.logo-sub{font-size:0.65rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.back-link{margin-left:auto;font-size:0.8rem;font-weight:600;color:var(--muted);border:1px solid var(--border2);border-radius:var(--radius);padding:6px 14px;transition:all .15s}
+.back-link:hover{color:var(--white);border-color:var(--gold-d)}
+.wrap{max-width:620px;margin:0 auto;padding:40px 24px 72px}
+.eyebrow{font-size:0.68rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:20px;height:2px;background:var(--gold)}
+h1{font-family:'Bebas Neue','Arial Narrow',Arial,sans-serif;font-size:3rem;letter-spacing:2px;color:var(--white);line-height:1;margin-bottom:12px}
+.lede{font-size:0.98rem;color:var(--off);line-height:1.7;font-weight:300;margin-bottom:28px;max-width:52ch}
+/* quiz card */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.card-top{height:6px;background:linear-gradient(90deg,var(--gold),var(--gold-l))}
+.card-body{padding:26px}
+.screen{display:none}
+.screen.active{display:block;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.qmeta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.qscore{color:var(--gold)}
+.track{height:5px;background:var(--dark3);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.track>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-l));transition:width .4s ease}
+.prompt{font-size:1.25rem;font-weight:600;line-height:1.35;color:var(--white);margin-bottom:18px}
+.options{display:grid;gap:10px}
+.opt{text-align:left;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:400;color:var(--white);background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:.14s;width:100%}
+.opt:hover:not(:disabled){border-color:var(--gold-d);background:var(--dark3)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--gold);background:rgba(240,168,48,0.14);color:var(--gold-l);font-weight:600}
+.opt.wrong{border-color:#c0504a;background:rgba(192,80,74,0.12);color:#e59a94}
+.fact{display:none;margin-top:16px;padding:14px 16px;background:var(--dark2);border-left:3px solid var(--gold);border-radius:0 var(--radius) var(--radius) 0;font-size:0.88rem;line-height:1.6;color:var(--off);font-weight:300}
+.fact.show{display:block;animation:fade .3s both}
+.fact b{color:var(--white)}
+.next{display:none;margin-top:18px}
+.next.show{display:block}
+.btn{font-family:'Bebas Neue','Arial Narrow',Arial,sans-serif;letter-spacing:1.5px;font-size:1.15rem;background:var(--gold);color:var(--black);border:none;border-radius:var(--radius);padding:13px 22px;width:100%;cursor:pointer;transition:.14s}
+.btn:hover{background:var(--gold-l)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-d)}
+.btn.ghost:hover{background:rgba(240,168,48,0.1)}
+/* result */
+.result-head{text-align:center}
+.big-score{font-family:'Bebas Neue','Arial Narrow',Arial,sans-serif;font-size:5rem;line-height:.9;color:var(--gold-l);margin:6px 0}
+.big-score span{font-size:.35em;color:var(--muted)}
+.rank{font-family:'Bebas Neue','Arial Narrow',Arial,sans-serif;font-size:1.8rem;letter-spacing:1.5px;color:var(--gold);margin-bottom:6px}
+.rank-sub{font-size:0.9rem;color:var(--off);font-weight:300;margin:0 auto 22px;max-width:36ch}
+.result-actions{display:grid;gap:10px;margin-bottom:22px}
+.share-label{text-align:center;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px;transition:color .2s}
+.share-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.sbtn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--dark2);border:1px solid var(--border2);color:var(--off);cursor:pointer;padding:0;transition:.15s}
+.sbtn svg{width:19px;height:19px;fill:currentColor}
+.sbtn:hover{border-color:var(--gold-d);color:var(--gold-l);transform:translateY(-2px)}
+/* about + faq */
+.about{margin-top:36px}
+.about h2{font-family:'Bebas Neue','Arial Narrow',Arial,sans-serif;font-size:1.5rem;letter-spacing:1px;color:var(--gold);margin:26px 0 10px}
+.about p{font-size:0.92rem;color:var(--off);line-height:1.75;font-weight:300;margin-bottom:12px}
+.about a{color:var(--gold);font-weight:600}
+.faq-item{border-top:1px solid var(--border);padding:14px 0}
+.faq-item:last-child{border-bottom:1px solid var(--border)}
+.faq-q{font-size:0.98rem;font-weight:600;color:var(--gold-l);margin-bottom:6px}
+.faq-a{font-size:0.9rem;color:var(--off);line-height:1.7;font-weight:300}
+.other-quizzes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.q-pill{padding:7px 14px;border-radius:var(--radius);font-size:0.8rem;font-weight:600;background:var(--dark3);border:1px solid var(--border2);color:var(--off);transition:.15s}
+.q-pill:hover{border-color:var(--gold-d);color:var(--gold-l)}
+.site-footer{border-top:1px solid var(--border);padding:24px;text-align:center}
+.footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.footer-links a{font-size:0.8rem;color:var(--muted);font-weight:600}
+.footer-links a:hover{color:var(--off)}
+.footer-copy{font-size:0.75rem;color:var(--muted)}
+@media(max-width:600px){h1{font-size:2.3rem}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/"><div class="logo-mark">&#9836;</div>
+      <div><div class="logo-text">SongScout</div><div class="logo-sub">Music Discovery</div></div></a>
+    <a class="back-link" href="/">&larr; SongScout</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Music Quiz</p>
+  <h1>80s Music Quiz</h1>
+  <p class="lede">How well do you remember the decade of synths, stadium rock and MTV? Ten questions on the biggest songs, albums and artists of the 1980s.</p>
+
+  <div class="card">
+    <div class="card-top"></div>
+    <div class="card-body">
+
+      <section class="screen active" id="startScreen">
+        <p class="prompt">Ten questions on the music of the 80s. No sign-up — just play.</p>
+        <button class="btn" id="startBtn">Start the quiz</button>
+      </section>
+
+      <section class="screen" id="quizScreen">
+        <div class="qmeta"><span id="qCount">Question 1 / 10</span><span class="qscore" id="qScore">0</span></div>
+        <div class="track"><i id="qProgress"></i></div>
+        <p class="prompt" id="qPrompt"></p>
+        <div class="options" id="qOptions"></div>
+        <div class="fact" id="qFact"></div>
+        <div class="next" id="qNextWrap"><button class="btn" id="qNext">Next question</button></div>
+      </section>
+
+      <section class="screen" id="resultScreen">
+        <div class="result-head">
+          <p class="eyebrow" style="justify-content:center">Your score</p>
+          <div class="big-score" id="rScore">0<span>/10</span></div>
+          <p class="rank" id="rRank"></p>
+          <p class="rank-sub" id="rSub"></p>
+        </div>
+        <div class="result-actions">
+          <button class="btn" id="rAgain">Play again</button>
+        </div>
+        <p class="share-label" id="shareLabel">Share your score</p>
+        <div class="share-row">
+          <button class="sbtn" id="nativeShare" aria-label="Share" hidden><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button>
+          <a class="sbtn" id="shareX" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="sbtn" id="shareWA" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+          <a class="sbtn" id="shareFB" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a class="sbtn" id="shareRD" target="_blank" rel="noopener" aria-label="Share on Reddit"><svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 01-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 01.042.52c0 2.694-3.13 4.87-6.994 4.87-3.865 0-6.994-2.176-6.994-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 014.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 01.14-.197.35.35 0 01.238-.042l2.906.617a1.214 1.214 0 011.108-.701zM9.25 12c-.688 0-1.249.561-1.249 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.248 1.248.688 0 1.25-.561 1.25-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 00-.231.094.33.33 0 000 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 00.029-.463.33.33 0 00-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 00-.232-.095z"/></svg></a>
+          <button class="sbtn" id="shareCopy" aria-label="Copy score"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <section class="about">
+    <h2>About this quiz</h2>
+    <p>The 80s Music Quiz is a free, 80s-themed music trivia quiz — ten multiple-choice questions on the biggest songs, albums and artists of the decade, with a short fact after every answer. There’s no sign-up and nothing to install: pick an answer, get your score, and challenge a friend to beat it.</p>
+
+    <h2>More SongScout quizzes</h2>
+    <div class="other-quizzes">
+      <a class="q-pill" href="/60s-music-quiz/">60s Music Quiz</a>
+      <a class="q-pill" href="/90s-music-quiz/">90s Music Quiz</a>
+      <a class="q-pill" href="/70s-music-quiz/">70s Music Quiz</a>
+      <a class="q-pill" href="/2000s-music-quiz/">2000s Music Quiz</a>
+      <a class="q-pill" href="/2010s-music-quiz/">2010s Music Quiz</a>
+    </div>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <div class="faq-item"><h3 class="faq-q">How do you play the 80s Music Quiz?</h3><p class="faq-a">Pick the right answer to each of the ten multiple-choice questions about 80s music. You get your score at the end, and a short fact after every answer. No sign-up and nothing to install.</p></div>
+      <div class="faq-item"><h3 class="faq-q">Is the 80s Music Quiz free?</h3><p class="faq-a">Yes — it’s completely free, with no account, no login and no ads. Just open the page and play.</p></div>
+      <div class="faq-item"><h3 class="faq-q">Can I share my score or play again?</h3><p class="faq-a">Yes. After each round you can replay instantly, or share your score to X, WhatsApp, Facebook, Reddit or copy it to challenge a friend.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-links"><a href="/">Home</a><a href="/era-explorer/">Era Explorer</a><a href="/discovery-engine/">Discovery Engine</a><a href="/blog/">Blog</a></div>
+  <div class="footer-copy">SongScout — Free music discovery — No login, no ads, no nonsense</div>
+</footer>
+
+<script>
+const BANK = [{"q": "Which band released “Sweet Child o’ Mine” in 1987?", "options": ["Guns N’ Roses", "Bon Jovi", "Def Leppard", "Mötley Crüe"], "answer": "Guns N’ Roses", "fact": "It appeared on their debut album <em>Appetite for Destruction</em> and became their only US number one."}, {"q": "Who had a worldwide number one in 1983 with “Billie Jean”?", "options": ["Michael Jackson", "Lionel Richie", "Prince", "George Michael"], "answer": "Michael Jackson", "fact": "It was the second single from <em>Thriller</em>, still the best-selling album of all time."}, {"q": "“Every Breath You Take” (1983) was a hit for which band?", "options": ["The Police", "The Cure", "Duran Duran", "Talking Heads"], "answer": "The Police", "fact": "Written by Sting, it was the band’s biggest hit and topped charts on both sides of the Atlantic."}, {"q": "Which 1987 album by U2 features “With or Without You”?", "options": ["The Joshua Tree", "War", "Achtung Baby", "Rattle and Hum"], "answer": "The Joshua Tree", "fact": "It gave U2 their first US number-one singles and turned them into global stadium headliners."}, {"q": "Who released the album and film “Purple Rain” in 1984?", "options": ["Prince", "Michael Jackson", "Rick James", "Lionel Richie"], "answer": "Prince", "fact": "The soundtrack spent 24 weeks at number one on the US Billboard 200."}, {"q": "“Livin’ on a Prayer” (1986) was a signature hit for which band?", "options": ["Bon Jovi", "Journey", "Foreigner", "Europe"], "answer": "Bon Jovi", "fact": "From the album <em>Slippery When Wet</em>, it remains the band’s best-known anthem."}, {"q": "Which Norwegian band had a 1985 smash with “Take On Me”?", "options": ["a-ha", "Tears for Fears", "Depeche Mode", "OMD"], "answer": "a-ha", "fact": "Its pencil-sketch “rotoscoped” video was a landmark of the early MTV era."}, {"q": "Madonna’s second album, released in 1984, was titled what?", "options": ["Like a Virgin", "True Blue", "Madonna", "Like a Prayer"], "answer": "Like a Virgin", "fact": "It was her commercial breakthrough and made her a global pop icon."}, {"q": "Which band released “Don’t Stop Believin’” in 1981?", "options": ["Journey", "Toto", "REO Speedwagon", "Styx"], "answer": "Journey", "fact": "Decades later it became one of the most downloaded 20th-century songs, helped by TV placements."}, {"q": "“Billie Jean” and “Beat It” both came from which 1982 album?", "options": ["Thriller", "Bad", "Off the Wall", "Dangerous"], "answer": "Thriller", "fact": "<em>Thriller</em> produced seven hit singles and defined the pop blockbuster album."}];
+const el = id => document.getElementById(id);
+const SHARE_URL = "https://songscout.uk/80s-music-quiz/";
+let round = [], idx = 0, score = 0, locked = false;
+
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[x[i],x[j]]=[x[j],x[i]];}return x;}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));el(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+
+function start(){ round = shuffle(BANK); idx = 0; score = 0; render(); show('quizScreen'); }
+
+function render(){
+  locked = false;
+  const q = round[idx];
+  el('qCount').textContent = `Question ${idx+1} / ${round.length}`;
+  el('qScore').textContent = score;
+  el('qProgress').style.width = `${(idx/round.length)*100}%`;
+  el('qPrompt').textContent = q.q;
+  const wrap = el('qOptions'); wrap.innerHTML = '';
+  shuffle(q.options).forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = opt;
+    b.addEventListener('click', () => choose(b, opt, q));
+    wrap.appendChild(b);
+  });
+  el('qFact').classList.remove('show'); el('qFact').innerHTML = '';
+  el('qNextWrap').classList.remove('show');
+  el('qNext').textContent = idx === round.length-1 ? 'See your score' : 'Next question';
+}
+
+function choose(btn, opt, q){
+  if(locked) return; locked = true;
+  const correct = opt === q.answer;
+  if(correct) { score++; el('qScore').textContent = score; }
+  [...el('qOptions').children].forEach(b => {
+    b.disabled = true;
+    if(b.textContent === q.answer) b.classList.add('correct');
+    else if(b === btn) b.classList.add('wrong');
+  });
+  el('qFact').innerHTML = `<b>${q.answer}.</b> ${q.fact}`;
+  el('qFact').classList.add('show');
+  el('qNextWrap').classList.add('show');
+}
+
+el('qNext').addEventListener('click', () => {
+  if(idx < round.length-1){ idx++; render(); } else result();
+});
+
+const RANKS = [
+  [0.9,'Chart-topper','You lived it — barely a note out of place.'],
+  [0.7,'Encore','Serious knowledge. A couple slipped by.'],
+  [0.5,'Solid set','A respectable run through the decade.'],
+  [0.3,'Warming up','The hits are there — the deep cuts got you.'],
+  [0.0,'Soundcheck','Everyone starts somewhere. Run it back!']
+];
+
+function result(){
+  el('qProgress').style.width = '100%';
+  const total = round.length, pct = score/total;
+  el('rScore').innerHTML = `${score}<span>/${total}</span>`;
+  const r = RANKS.find(x => pct >= x[0]);
+  el('rRank').textContent = r[1]; el('rSub').textContent = r[2];
+  updateShare();
+  show('resultScreen');
+}
+
+function shareText(){ return `I scored ${score}/${round.length} on the 80s Music Quiz 🎵 Can you beat it?`; }
+function updateShare(){
+  const t = encodeURIComponent(shareText()), u = encodeURIComponent(SHARE_URL), tu = encodeURIComponent(shareText()+' '+SHARE_URL);
+  el('shareX').href = `https://twitter.com/intent/tweet?text=${t}&url=${u}`;
+  el('shareWA').href = `https://wa.me/?text=${tu}`;
+  el('shareFB').href = `https://www.facebook.com/sharer/sharer.php?u=${u}`;
+  el('shareRD').href = `https://www.reddit.com/submit?url=${u}&title=${t}`;
+}
+(function(){ const b=el('nativeShare'); if(navigator.share){ b.hidden=false; b.addEventListener('click',()=>navigator.share({title:'80s Music Quiz',text:shareText(),url:SHARE_URL}).catch(()=>{})); } })();
+el('shareCopy').addEventListener('click', () => {
+  const text = shareText()+' '+SHARE_URL;
+  const done = () => { const l=el('shareLabel'),o=l.textContent; l.textContent='Copied to clipboard'; l.style.color='var(--gold-l)'; setTimeout(()=>{l.textContent=o;l.style.color='';},1800); };
+  if(navigator.clipboard) navigator.clipboard.writeText(text).then(done).catch(done);
+  else { const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done(); }
+});
+
+el('startBtn').addEventListener('click', start);
+el('rAgain').addEventListener('click', () => show('startScreen'));
+</script>
+</body>
+</html>
